@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thristan Shop — Vapor Storm</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #101014;
+    color: white;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: #ffd21f;
+    color: #101014;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #101014; }
+::-webkit-scrollbar-thumb {
+    background: #3a3320;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: #ffd21f; }
+
+/* NAVBAR */
+header {
+    background: rgba(20, 18, 12, 0.92);
+    backdrop-filter: blur(10px);
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #3a3320;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(180deg, #fff3a8, #ffd21f 55%, #c99700);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 20px rgba(255, 210, 31, 0.25);
+}
+
+.logo::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff3eb5;
+    box-shadow: 0 0 12px #ff3eb5;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    transition: .3s;
+    position: relative;
+    padding-bottom: 4px;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #ffd21f;
+    transition: width .3s;
+}
+
+nav a:hover { color: #ffd21f; }
+nav a:hover::after { width: 100%; }
+
+/* HERO */
+.hero {
+    min-height: 420px;
+    background:
+        radial-gradient(circle at 20% 25%, rgba(255, 210, 31, 0.20), transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(255, 62, 181, 0.25), transparent 45%),
+        linear-gradient(120deg, #2a1030, #15151c 60%, #1a1408);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 120%, rgba(255, 210, 31, 0.18), transparent 55%);
+    pointer-events: none;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 7px 18px;
+    background: #ffd21f;
+    color: #101014;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 50px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 0 25px rgba(255, 210, 31, 0.45);
+}
+
+.hero h1 {
+    font-size: 56px;
+    margin-bottom: 12px;
+    line-height: 1.05;
+    letter-spacing: 1px;
+    background: linear-gradient(180deg, #fff6b8 0%, #ffd21f 45%, #b8860b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 40px rgba(255, 210, 31, 0.35);
+    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.35);
+}
+
+.hero-sub {
+    color: #ff8ad8;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #ddd;
+    font-size: 17px;
+    max-width: 540px;
+    line-height: 1.6;
+}
+
+.hero-cta {
+    margin-top: 28px;
+    display: inline-block;
+    padding: 14px 36px;
+    background: linear-gradient(180deg, #ffe46b, #ffd21f 55%, #d9a400);
+    color: #101014;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: .3s;
+    box-shadow: 0 0 30px rgba(255, 210, 31, 0.35);
+}
+
+.hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(255, 210, 31, 0.55);
+}
+
+/* SPECS STRIP */
+.specs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    padding: 30px 8%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.spec {
+    background: #1d1a12;
+    border: 1px solid #3a3320;
+    border-radius: 12px;
+    padding: 16px 8px;
+    text-align: center;
+    transition: .3s;
+}
+
+.spec:hover {
+    border-color: #ffd21f;
+    transform: translateY(-3px);
+}
+
+.spec strong {
+    display: block;
+    color: #ffd21f;
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+.spec span {
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* PRODUCTS */
+.container {
+    padding: 60px 8%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+    background: linear-gradient(180deg, #fff6b8, #ffd21f 60%, #c99700);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.section-title p { color: #aaa; }
+
+/* Flavor chips */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+.filter {
+    padding: 8px 18px;
+    background: #1d1a12;
+    border: 1px solid #3a3320;
+    color: #f0e6c0;
+    border-radius: 50px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filter:hover,
+.filter.active {
+    background: #ffd21f;
+    border-color: #ffd21f;
+    color: #101014;
+    font-weight: bold;
+    box-shadow: 0 0 18px rgba(255, 210, 31, 0.4);
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: #1b1810;
+    border: 1px solid #3a3320;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: #ffd21f;
+    box-shadow: 0 15px 40px rgba(255, 210, 31, 0.18);
+}
+
+.product-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #292933;
+    display: block;
+}
+
+.product-info {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-info h3 {
+    margin-bottom: 8px;
+    font-size: 17px;
+    color: #ffe46b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.product-info p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.5;
+    flex: 1;
+}
+
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.price {
+    color: #ffd21f;
+    font-weight: bold;
+    font-size: 19px;
+    text-shadow: 0 0 14px rgba(255, 210, 31, 0.4);
+}
+
+.add-btn {
+    background: transparent;
+    border: 1px solid #ffd21f;
+    color: #ffd21f;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .3s;
+    font-weight: bold;
+}
+
+.add-btn:hover {
+    background: #ffd21f;
+    color: #101014;
+}
+
+/* ABOUT */
+.about {
+    background: #16130c;
+    padding: 70px 8%;
+    border-top: 1px solid #3a3320;
+    border-bottom: 1px solid #3a3320;
+}
+
+.about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about h2 {
+    margin-bottom: 20px;
+    font-size: 30px;
+    background: linear-gradient(180deg, #fff6b8, #ffd21f 60%, #c99700);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.about p {
+    color: #bbb;
+    line-height: 1.8;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    background: #1f1b11;
+    border: 1px solid #3a3320;
+    border-radius: 12px;
+    padding: 20px 10px;
+    text-align: center;
+    transition: .3s;
+}
+
+.stat:hover {
+    border-color: #ffd21f;
+    transform: translateY(-3px);
+}
+
+.stat strong {
+    display: block;
+    font-size: 26px;
+    color: #ffd21f;
+    margin-bottom: 4px;
+}
+
+.stat span {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+    padding: 70px 8%;
+}
+
+.contact h2 {
+    margin-bottom: 30px;
+    background: linear-gradient(180deg, #fff6b8, #ffd21f 60%, #c99700);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.contact-card {
+    background: #1b1810;
+    border: 1px solid #3a3320;
+    border-radius: 14px;
+    padding: 22px;
+    transition: .3s;
+}
+
+.contact-card:hover {
+    border-color: #ffd21f;
+    transform: translateY(-4px);
+}
+
+.contact-card .icon {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.contact-card p {
+    color: #bbb;
+    font-size: 14px;
+}
+
+/* WARNING BAR */
+.warning-bar {
+    background: #0b0b0e;
+    border-top: 1px solid #ffd21f;
+    border-bottom: 1px solid #ffd21f;
+    padding: 14px 8%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #ddd;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.warning-bar .age {
+    border: 2px solid #ffd21f;
+    color: #ffd21f;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 14px;
+}
+
+/* FOOTER */
+footer {
+    background: #08080b;
+    padding: 25px;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+}
+
+footer span { color: #ffd21f; }
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .products { grid-template-columns: repeat(3, 1fr); }
+    .about-inner { grid-template-columns: 1fr; }
+    .specs { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px 8%;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 14px;
+    }
+
+    .products { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 38px; }
+    .hero-sub { font-size: 14px; }
+    .stats { grid-template-columns: 1fr; }
+    .specs { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 420px) {
+    .products { grid-template-columns: 1fr; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+    html { scroll-behavior: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="logo">THRISTAN SHOP</div>
+
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#products">Catalog</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <span class="hero-badge">₱250 EACH · ICE MONKEY</span>
+    <h1>VAPOR STORM</h1>
+    <div class="hero-sub">90K PUFFS · 10 FLAVORS</div>
+    <p>Bigger puffs. Bolder flavor. Ultimate experience. Powered by Vapor Storm.</p>
+    <a href="#products" class="hero-cta">Shop Now</a>
+</section>
+
+<!-- SPECS STRIP -->
+<div class="specs" aria-label="Product specifications">
+    <div class="spec"><strong>90,000</strong><span>Puffs</span></div>
+    <div class="spec"><strong>15ML</strong><span>Liquid</span></div>
+    <div class="spec"><strong>Dual Mesh</strong><span>Coil</span></div>
+    <div class="spec"><strong>Leak</strong><span>Protection</span></div>
+    <div class="spec"><strong>Quality</strong><span>Control</span></div>
+    <div class="spec"><strong>Thin</strong><span>New Design</span></div>
+</div>
+
+<!-- PRODUCT CATALOG -->
+<section class="container" id="products">
+
+    <div class="section-title">
+        <h2>10 Flavors</h2>
+        <p>Explore our featured Vapor Storm flavors — ₱250 each.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Flavor filters">
+        <button class="filter active" type="button" data-filter="all">All</button>
+        <button class="filter" type="button" data-filter="fruity">Fruity</button>
+        <button class="filter" type="button" data-filter="dessert">Dessert</button>
+        <button class="filter" type="button" data-filter="ice">Ice</button>
+    </div>
+
+    <div class="products">
+
+        <!-- 1. TARO ICE -->
+        <div class="product-card" data-category="dessert ice">
+            <img src="images/taro.jpg" alt="Taro Ice" loading="lazy">
+            <div class="product-info">
+                <h3>Taro Ice</h3>
+                <p>Creamy taro with a cool icy finish.</p>
+                <div class="product-meta">
+                    <span class="price">₱250</span>
+                    <button class="add-btn" type="button">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. MIXED BERRIES -->
+        <div class="product-card" data-category="fruity">
+            <img src="images/mixb.jpg" alt="Mixed Berries" loading="lazy">
+            <div class="product-info">
+                <h3>Mixed Berries</h3>
+                <p>Sweet blend of assorted ripe berries.</p>
+                <div class="product-meta">
+                    <span class="price">₱250</span>
+                    <button class="add-btn" type="button">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. CHEESE CAKE -->
+        <div class="product-card" data-category="dessert">
+            <img src="images/cheesecake.jpg" alt="Cheese Cake" loading="lazy">
+            <div class="product-info">
+                <h3>Cheese Cake</h3>
+                <p>Rich, creamy cheesecake dessert flavor.</p>
+                <div class="product-meta">
+                    <span class="price">₱250</span>
+                    <button class="add-btn" type="button">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. STRAWBERRY -->
+        <div class="product-card" data-category="fruity">
+            <img src="images/strawb.jpg" alt="Strawberry Very Basic" loading="lazy">
+            <div class="product-info">
+                <h3>Strawberry Very Basic</h3>
+                <p>Classic sweet strawberry goodness.</p>
+                <div class="product-meta">
+                    <span class="price">₱250</span>
+                    <button class="add-btn" type="button">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. WATERMELON -->
+        <div class="product-card" data-category="fruity ice">
+            <img src="images/pakwan.jpg" alt="Watermelon Ice Monkey" loading="lazy">
+            <div class="product-info">
+                <h3>Watermelon Ice Monkey</h3>
+                <p>Juicy watermelon with an icy kick.</p>
+                <div class="product-meta">
+                    <span class="price">₱250</span>
+                    <button class="add-btn" type="button">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. BANANA -->
+        <div class="product-card" data-category="fruity ice">
+            <img src="images/banana.jpg" alt="Banana Ice Monkey" loading="lazy">
+            <div class="product-info">
+                <h3>Banana Ice Monkey</h3>
+                <p>Sweet banana chilled to perfection.</p>
+                <div class="product-meta">
+                    <span class="price">₱250</span>
+                    <button class="add-btn" type="button">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. MANGO -->
+        <div class="product-card" data-category="fruity ice">
+            <img src="images/manggo.jpg" alt="Mango Ice Monkey" loading="lazy">
+            <div class="product-info">
+                <h3>Mango Ice Monkey</h3>
+                <p>Tropical mango with a cool exhale.</p>
+                <div class="product-meta">
+                    <span class="price">₱250</span>
+                    <button class="add-btn" type="button">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. BUBBLE GUM -->
+        <div class="product-card" data-category="dessert">
+            <img src="images/bgum.jpg" alt="Bubble Gum Bazoka" loading="lazy">
+            <div class="product-info">
+                <h3>Bubble Gum Bazoka</h3>
+                <p>Nostalgic bubble gum burst.</p>
+                <div class="product-meta">
+                    <span class="price">₱250</span>
+                    <button class="add-btn" type="button">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. GRAPES -->
+        <div class="product-card" data-category="fruity ice">
+            <img src="images/grape.jpg" alt="Grapes Grape Ice" loading="lazy">
+            <div class="product-info">
+                <h3>Grapes Grape Ice</h3>
+                <p>Bold grape flavor with icy undertones.</p>
+                <div class="product-meta">
+                    <span class="price">₱250</span>
+                    <button class="add-btn" type="button">Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. BLACKCURRANT -->
+        <div class="product-card" data-category="fruity">
+            <img src="images/currant.jpg" alt="Blackcurrant Black" loading="lazy">
+            <div class="product-info">
+                <h3>Blackcurrant Black</h3>
+                <p>Dark, rich blackcurrant flavor.</p>
+                <div class="product-meta">
+                    <span class="price">₱250</span>
+                    <button class="add-btn" type="button">Add</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="about-inner">
+        <div>
+            <h2>About Our Shop</h2>
+            <p>
+                Welcome to Thristan Shop — your trusted source for Vapor Storm
+                devices. We offer authentic products with 90,000 puffs, 15ML
+                liquid capacity, dual mesh coils, and leak protection. Bigger
+                puffs, bolder flavor, ultimate experience.
+            </p>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <strong>90K</strong>
+                <span>Puffs</span>
+            </div>
+            <div class="stat">
+                <strong>10</strong>
+                <span>Flavors</span>
+            </div>
+            <div class="stat">
+                <strong>₱250</strong>
+                <span>Each</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+        <div class="contact-card">
+            <div class="icon">📘</div>
+            <p>Facebook: Your Shop Page</p>
+        </div>
+        <div class="contact-card">
+            <div class="icon">✉️</div>
+            <p>Email: your-email@example.com</p>
+        </div>
+    </div>
+</section>
+
+<!-- WARNING BAR -->
+<div class="warning-bar" role="note" aria-label="Health warning">
+    <span>Warning: This product contains nicotine. Nicotine is an addictive chemical.</span>
+    <span class="age">18+</span>
+    <span>18 Years Old Up Only</span>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 <span>Thristan Shop</span>. All Rights Reserved.</p>
+</footer>
+
+<script>
+// Flavor filter — filters the cards
+const filterBtns = document.querySelectorAll('.filter');
+const cards = document.querySelectorAll('.product-card');
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+
+        cards.forEach(card => {
+            const cats = card.dataset.category || '';
+            if (filter === 'all' || cats.includes(filter)) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+});
+
+// Add to cart — simple visual feedback
+document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const original = btn.textContent;
+        btn.textContent = 'Added ✓';
+        btn.disabled = true;
+        setTimeout(() => {
+            btn.textContent = original;
+            btn.disabled = false;
+        }, 1200);
+    });
+});
+</script>
+
+</body>
+</html>
